@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oraca Group | Materiale Cilësore Ndërtimi</title>
+  
+  <!-- Meta Descriptions for SEO -->
+  <meta name="description" content="Oraca Group - Materiale ndërtimi cilësore, vegla, izolime dhe panele PVC me çmim të lirë. Bli direkt afër Podujevës pa ndërmjetës.">
+  <meta name="keywords" content="oraca group, materiale ndertimi, vegla ndertimi, podujeve, kosove, baumit, wurth">
+  
+  <!-- Leaflet.js CSS for Interactive Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Section (White background) -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo" id="logo-link">
+        <div class="logo-icon">
+          <!-- Stylized initial 'O' logo with center diamond for Oraca Group -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8l-3 3 3 3 3-3-3-3z"/>
+          </svg>
+        </div>
+        ORACA <span>GROUP</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#inventari" id="nav-inventory">INVENTARI</a></li>
+          <li>
+            <a href="tel:049622654" class="contact-btn-header" id="header-call-btn">
+              KONTAKTO SHITËSIN
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section (Dark Slate with Dot Grid) -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">INVENTAR LIVE</div>
+      <h1>MATERIALE <span>CILËSORE</span></h1>
+      <p>Materiale të rëndësishme ndërtimi, vegla dhe pajisje me çmim të lirë. Bli direkt, pa ndërmjetës.</p>
+      <div class="hero-actions">
+        <a href="#inventari" class="btn-primary" id="hero-cta-inventory">
+          SHIKO INVENTARIN &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Si Të Blesh Section (Light grey layout with cards) -->
+  <section class="how-to-buy-section">
+    <div class="section-container">
+      <h2 class="how-to-buy-title">SI TË BLESH</h2>
+      <p class="how-to-buy-desc">Ke gjetur diçka që të duhet? Telefono ose eja direkt në vendndodhje. I pari që vjen, i pari që merr — artikujt shiten shpejt.</p>
+      
+      <div class="buy-cards">
+        <!-- Card 1: Phone -->
+        <div class="buy-card">
+          <div class="buy-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </div>
+          <span class="buy-card-title">TELEFONO OSE SMS</span>
+          <div class="buy-card-detail">049622654</div>
+          <a href="tel:049622654" class="buy-card-link" id="card-call-link">Thirr tani &rarr;</a>
+        </div>
+        
+        <!-- Card 2: Location -->
+        <div class="buy-card">
+          <div class="buy-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <span class="buy-card-title">VIJ NË VENDNDODHJE</span>
+          <div class="buy-card-detail">Podujevë / Prishtinë</div>
+          <a href="#lokacioni" class="buy-card-link" id="card-map-link">
+            Shiko Vendndodhjet &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inventory Section -->
+  <section class="catalog-section" id="inventari">
+    <div class="catalog-header-block">
+      <div class="catalog-title-wrapper">
+        <h2>INVENTARI<br>AKTUAL</h2>
+      </div>
+      
+      <div class="catalog-filter-wrapper">
+        <div class="search-wrapper">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Kërko në inventar...">
+        </div>
+        
+        <div class="filter-chips">
+          <button class="filter-btn active" data-category="all" id="btn-filter-all">Të Gjitha</button>
+          <button class="filter-btn" data-category="suva" id="btn-filter-suva">Suva & Llaç</button>
+          <button class="filter-btn" data-category="ngjites" id="btn-filter-ngjites">Ngjitës & Izolim</button>
+          <button class="filter-btn" data-category="ngjyra" id="btn-filter-ngjyra">Ngjyra & Lyerje</button>
+          <button class="filter-btn" data-category="panele" id="btn-filter-panele">Panele PVC</button>
+          <button class="filter-btn" data-category="aksesore" id="btn-filter-aksesore">Aksesorë</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-grid">
+      <!-- Injected via JavaScript -->
+    </div>
+  </section>
+
+  <!-- Interactive Map Section -->
+  <section class="map-section" id="lokacioni">
+    <div class="map-container-layout">
+      <h2 class="map-title">LOKACIONET TONA</h2>
+      
+      <div class="map-grid">
+        <!-- Left detail panel -->
+        <div class="map-details-card">
+          <div class="map-detail-item">
+            <div class="map-detail-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </div>
+            <div class="map-detail-text">
+              <h4>ADRESAT</h4>
+              <p><strong>Depoja 1:</strong> Podujeve (<a href="https://www.google.com/maps/search/?api=1&query=42.913821213448216,21.190745230686847" target="_blank">Hap Google Maps</a>)</p>
+              <p style="margin-top: 0.35rem;"><strong>Depoja 2:</strong> Prishtine (<a href="https://www.google.com/maps/place/ORACA/@42.6886946,21.1204615,18z" target="_blank">Hap Google Maps</a>)</p>
+            </div>
+          </div>
+
+          <div class="map-detail-item">
+            <div class="map-detail-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <div class="map-detail-text">
+              <h4>KONTAKTI DHE SMS</h4>
+              <p>049622654</p>
+            </div>
+          </div>
+
+          <div class="map-detail-item">
+            <div class="map-detail-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+            </div>
+            <div class="map-detail-text">
+              <h4>ORARI</h4>
+              <p>Hënë - Shtunë: 07:00 - 18:00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right map wrapper -->
+        <div class="map-wrapper">
+          <div id="map"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>KËRKO ÇMIMIN</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <div class="footer-logo">
+          <!-- Icon -->
+          <svg viewBox="0 0 24 24" style="width:20px; height:20px; fill:var(--accent); margin-right:6px; display:inline-block; vertical-align:middle;">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+          </svg>
+          ORACA <span>GROUP</span>
+        </div>
+        <p>Depo e materialeve ndërtimore, izolimeve, ngjyrave dhe veglave të punës afër Podujevës. Blerje direkte me pakicë dhe shumicë.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigimi</h4>
+        <ul>
+          <li><a href="#inventari">Inventari Aktual</a></li>
+          <li><a href="#lokacioni">Na Vizitoni</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Kontakti</h4>
+        <ul>
+          <li>Telefon / SMS: 049622654</li>
+          <li>Lokacionet: Podujevë & Prishtinë</li>
+          <li>Blerje fizikisht në dyqan (IRL)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ORACA GROUP. Të gjitha të drejtat e rezervuara.</p>
+      <p>Blerje pa Ndërmjetës</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet.js Map script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Main application logic -->
+  <script src="imageData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
